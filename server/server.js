@@ -17,10 +17,11 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: "*"
+        origin: "https://friendship-arena.vercel.app",
+        methods: ["GET", "POST"],
+        credentials: true
     }
 });
-
 // Stores live game positions
 const gamePlayers = {};
 const spawnPoints = [
